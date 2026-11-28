@@ -1,0 +1,61 @@
+@baseUrl = http://localhost:3000
+# @baseUrl = https://tu-proyecto.vercel.app
+
+@token = {{login.response.body.token}}
+@productId = {{createProduct.response.body.product.id}}
+
+### 1. Login - Obtener Bearer Token
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{$dotenv AUTH_EMAIL}}",
+  "password": "{{$dotenv AUTH_PASSWORD}}"
+}
+
+### 2. Login con credenciales inválidas (espera 401)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "wrong@techlab.com",
+  "password": "wrong"
+}
+
+### 3. Crear producto (protegida con JWT - espera 201)
+# @name createProduct
+POST {{baseUrl}}/api/products/create
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Teclado Mecánico RGB",
+  "price": 45000,
+  "description": "Switches red, formato TKL",
+  "stock": 15,
+  "category": "Periféricos"
+}
+
+### 4. Crear producto sin token (espera 401)
+POST {{baseUrl}}/api/products/create
+Content-Type: application/json
+
+{
+  "name": "Mouse Gamer",
+  "price": 25000
+}
+
+### 5. Obtener todos los productos (espera 200)
+GET {{baseUrl}}/api/products
+
+### 6. Obtener producto por ID (usa el ID creado en el paso 3)
+GET {{baseUrl}}/api/products/{{productId}}
+
+### 7. Eliminar producto por ID (protegida con JWT - espera 200)
+DELETE {{baseUrl}}/api/products/{{productId}}
+Authorization: Bearer {{token}}
+
+### 8. Ruta desconocida (espera 404)
+GET {{baseUrl}}/api/ruta-inexistente
+
