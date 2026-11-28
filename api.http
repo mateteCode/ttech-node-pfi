@@ -1,5 +1,5 @@
-@baseUrl = http://localhost:3000
-# @baseUrl = https://tu-proyecto.vercel.app
+#@baseUrl = http://localhost:3000
+@baseUrl = https://ttech-node-pfi.vercel.app/
 
 @token = {{login.response.body.token}}
 @productId = {{createProduct.response.body.product.id}}
@@ -19,7 +19,7 @@ POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 {
-  "email": "wrong@techlab.com",
+  "email": "wrong@gmail.com",
   "password": "wrong"
 }
 
