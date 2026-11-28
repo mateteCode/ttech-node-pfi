@@ -61,7 +61,7 @@ API REST construida con **Node.js**, **Express**, **JWT** y **Firebase Firestore
 ### Autenticación
 
 - `POST /auth/login`
-  - Body JSON: `{ "email": "admin@techlab.com", "password": "admin123" }`
+  - Body JSON: `{ "email": "admin@gmail.com", "password": "123456" }`
   - Respuesta `200`: `{ "message": "Autenticación exitosa.", "token": "<jwt>" }`
   - Errores: `400` (faltan datos), `401` (credenciales inválidas).
 
